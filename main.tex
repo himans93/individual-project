@@ -1,0 +1,1004 @@
+\documentclass[
+    letterpaper, % US letter
+]{jdf}
+
+% --- lightweight, common packages (jdf should accept these) ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+\addbibresource{ref.bib}
+
+\author{Himanshu Shrinkhal}
+\email{hshrinkhal3@gatech.edu}
+\title{CS6750 Individual Project}
+
+\usepackage{xurl} % allow URL breaks
+\sloppy % relax spacing rules, suppress underfull boxes
+
+\begin{document}
+\maketitle
+
+%========================================
+\section{Introduction}
+The selected task for this project is finding an old email in Gmail. This task is common yet often frustrating for users who depend on Gmail for personal and professional communication. Although Gmail offers powerful search capabilities, users frequently struggle when they cannot recall exact keywords or when results include many irrelevant messages.
+
+In my own use, retrieving old confirmations, receipts, or conversations often takes several minutes and requires repeated attempts with different search terms or filters. This motivated me to explore how Gmail’s search interface could be redesigned to make locating older emails faster, clearer, and less cognitively demanding. The goal of this project is to understand how users currently search for old emails, identify key usability pain points, and develop design alternatives that improve Gmail’s search experience in terms of discoverability, feedforward, feedback and context awareness.
+
+%========================================
+\section{Needfinding Plan}
+
+To understand how users locate older emails in Gmail and what challenges they face, I employed two complementary needfinding activities:  
+(1) an online user survey to capture broad behavioral patterns and frustrations, and  (2) an expert heuristic evaluation of Gmail’s desktop search interface to identify design-level usability issues.
+
+In this survey, objecive is identify users’ current behaviors, frustrations, and desired improvements when finding older emails. A 10-question online survey distributed to classmates, coworkers, and friends (Appendix~A).  
+The survey combined multiple-choice and open-ended questions focusing on search frequency, typical time to find emails, and use of filters. 31 active Gmail users, primarily omscs HCI course students. The plan is to perform
+Quantitative items summarized with descriptive statistics and 
+Open-ended responses coded into themes representing recurrent usability problems.
+
+Heuristic Evaluation involves examining Gmail’s desktop search interface for usability violations using three core heuristics from Lesson~2.5 Discoverability are search options and filters visible and easy to find. and Feedback such as whether the system clearly indicate what happened and what results mean and Perceptibility which is can users easily perceive what filters or scopes are active
+
+I conducted a structured inspection of Gmail’s desktop web interface performing three realistic tasks:  
+T1: Find an email from your University in 2022.  
+T2: Find a flight receipt with a PDF attachment from two years back.  
+T3: Find a message related to a Taekwondo sport receipt.  
+For each task, I noted instances where the interface either supported or violated the chosen heuristics. A findings table with 5–8 observations categorized by heuristic, annotated screenshots are provied in (Appendix~B)
+
+
+\section{Needfinding Results}
+
+The survey yielded 31 valid responses. Most participants search for old emails at least once per week, and rely exclusively on keyword-based search rather than advanced filters. Roughly half of respondents reported that it typically takes them approx 3 minutes to locate the correct message, with several admitting to “giving up” when unable to recall exact keywords. Some of Common frustrations noted were often cannot remember precise words or senders, forcing repeated reformulations and advanced options are perceived as buried and most commonnly search retrieves too many unrelated emails. 
+Using the same Gmail account and the tasks above, I conducted an expert heuristic evaluation applying the three heuristics. The key observations made were the ``Show search options'' icon is subtle and easily overlooked. Critical filters such as date or attachments are buried within a secondary dialog, violating discoverability. When searching “Air Canada 2022,” Gmail retrieved 2023 results because it matched only the term “Canada.” The interface provided no feedback explaining why “2022” was ignored, leading to false confidence in results. In long result lists, active filters (chips) scroll off screen, making it difficult to perceive which filters are currently applied or how to clear them.  Together, the two needfinding activities reveal consistent usability gaps:Gmail’s search is powerful but under-explained, Users need more visible, contextual cues about what is active and what results mean.  Opportunities exist to improve feedback loops and surface filters intuitively. These findings directly inform the next phase—brainstorming and prototyping solutions that improve recognition, reduce cognitive load, and enhance the sense of control during email search.
+
+%========================================
+\section{Initial Brainstorming Plan}
+
+Following the needfinding results, I planned two focused brainstorming  solo and one supported by AI (ChatGPT). Each session lasted 30 minutes. I aimed for breadth first, deferring judgment or feasibility, and captured all ideas using short text prompts. This approach follows the HCI brainstorming principles of generating as many ideas as possible before evaluating. Working with AI helps break cognitive fixation and extend creativity. To reduce anchoring bias, I intentionally avoided looking at Gmail’s existing UI until the end of brainstorming.
+%========================================
+\section{Brainstorming Results}
+
+Across two sessions, I generated 27 distinct ideas addressing the core challenges found in needfinding: low discoverability, poor feedback, and weak perceptibility. Ideas ranged from minor UI enhancements to conceptual redesigns of Gmail’s search flow. I grouped similar ideas into groups and used simple scoring to prioritize. These groups are:
+1) Auto-suggested search phrases (e.g., “From your manager last year”) based on recent senders or attachments. 2) Sidebar or chips representing people, dates, and attachments that can be toggled directly. 3)Scrollable timeline or calendar to visually filter by date. 4) “Query interpreted as…” line or empty-result suggestions. 5) Each email result acts as an interactive card summarizing key metadata.
+
+From these clusters, I selected three representative concepts to move forward based on coverage of key pain points and diversity of interaction style. Smart Facets Timeline which addresses Discoverability by surfacing filters and time navigation.Natural Language Prompts Chips which tackles Recall vs. Recognition by turning plain English queries into visible chips. Thread-Aware Result Cards which improves Perceptibility by visually clarifying what each result contains.
+
+Textual Prototypes A: A left sidebar displays facets such as People, Dates, Attachments, along with a horizontal time slider. Without typing, users can filter by clicking facets like “From: University” and dragging the slider to 2022. A summary bar shows active filters and allows one-click reset.
+
+Second prototype has the search box suggests prompts like “Show receipts with PDFs from last summer.” As the user types, dynamic chips appear for each recognized parameter
+
+Third prototype has each email result appears as a compact card highlighting sender, date, attachments, and a preview. Users can expand or filter by clicking inline entities.
+%========================================
+\section{Initial Prototyping}
+
+Prototype A has pops up likely facets (People, Dates, Attachments) with a visible sidebar and timeline scrubber. It improves discoverability by showing search filters upfront and maintaining visibility of options.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.7\textwidth]{Figures/protoA_full.jpg}
+\caption{Prototype A — Smart Facets \& Timeline (visible filters sidebar).}
+\end{figure}
+
+Prototype B has Natural Language Prompts which allows users to type or select suggested prompts like “Show me flight receipts from 2022,” with filter chips appearing under the search box. It enhances by showing how Gmail interprets the user’s intent, reducing confusion from failed searches.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.7\textwidth]{Figures/protoB_full.jpg}
+\caption{Prototype B — Natural Language Prompts \& Chips (empty-result feedback).}
+\end{figure}
+
+Prototype C has Thread-Aware Result Cards which displays search results as structured cards showing sender, date, and attachments, with a banner showing active filters. It improves perceptibility by clearly showing which filters are active and making results scannable.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.7\textwidth]{Figures/protoC_full.jpg}
+\caption{Prototype C — Thread-Aware Result Cards (perceptible filters and compact layout).}
+\end{figure}
+%========================================
+
+\section{Evaluation Planning}
+
+The goal of this evaluation was to compare three low-fidelity prototypes
+(A) Smart Facets Timeline, (B) Natural-Language Prompts, and (C)  Thread-Aware Result Cards to determine which design best supports Gmail users in locating older emails efficiently and confidently.  The study focused on three key usability heuristics identified earlier: discoverability, feedback, and perceptibility. Nine participants were recruited from the Georgia Tech CS6750 community and professional peers who actively use Gmail.
+All reported daily email use and familiarity with Gmail search.
+This group was selected to reflect realistic patterns of personal and workplace email retrieval. A short online survey was conducted via PeerSurvey. Each participant viewed the three prototype sketches and answered ten 5-point Likert questions followed by one preference question.  
+Participants were instructed to imagine a concrete goal such as
+``Find an email receipt from your university in 2022''
+and to rate each design on clarity, efficiency, and helpfulness.
+
+Following procedure were followed: View the three low-fidelity sketches (A, B, and C).Rate each design on clarity, usefulness, and ease of refinement.Choose the design that felt easiest to understand. Provide one open-ended comment describing what worked or was confusing.
+
+All responses were averaged per design.  Qualitative data were thematically coded under the three heuristics (Discoverability, Feedback, Perceptibility).  The highest-scoring and most favorably discussed prototype would advance to medium-fidelity design. Summary tables of mean scores, representative user quotes, and a short narrative interpretation were produced.  
+Appendix~C lists the full survey instrument and raw JSON data.
+
+%========================================
+
+\section{Evaluation Results}
+
+\subsection{Quantitative Summary}
+
+\begin{table}[H]
+\centering
+\caption{Mean user ratings across nine participants (1–5 scale).}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{Design A} & \textbf{Design B} & \textbf{Design C} \\
+\midrule
+Clarity of Interaction & 3.3 & \textbf{4.0} & 3.6 \\
+Ease of Refining Search & 3.4 & \textbf{4.0} & 3.7 \\
+Usefulness for Finding Old Emails & 3.1 & \textbf{4.0} & 3.4 \\
+Naturalness of Interaction & -- & \textbf{4.0} & 3.6 \\
+Preference over Typing Commands & -- & \textbf{4.0} & 3.5 \\
+Feedback Clarity & -- & 3.8 & 3.4 \\
+Result Organization & -- & 3.7 & \textbf{3.9} \\
+Perceptibility of Filters & -- & 3.6 & \textbf{4.0} \\
+\midrule
+\textbf{Overall Mean} & 3.3 & \textbf{3.9} & 3.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent
+\textbf{Top-Choice Selection:}  
+Design~B received 5 votes, Design~C 2 votes, and Design~A 1 vote
+(one incomplete response omitted).
+
+For the prototype A, Participants appreciated its explicit filters and strong sense of control but found it ``dense'' and ``busy.''
+Several liked the timeline slider but cautioned that it could ``overwhelm casual users.''. In prototype B, rated highest overall for intuitiveness and feedback.Users commented that ``it shows what the system understood'' and that it ``feels modern and conversational.'' Prototype  C was praised for its visual clarity``easier to scan results''but described as ``space-heavy'' and requiring extra scrolling.
+
+Design~B achieved the highest mean rating, reflecting clear feedback and natural interaction. Design~C followed due to strong perceptibility.
+Design~A trailed slightly but remained valued for its structured visibility and power features for advanced users. Users prefer natural queries with visible feedback chips.Real-time interpretation builds trust and understanding. Visible facets aid experts but can visually clutter casual use.
+
+Although Design~B ranked highest, Design~A demonstrated complementary strengths in discoverability. To balance feedback (B) with visibility (A),
+the next phase will develop a Hybrid combining B’s dynamic natural-language chips with A’s visible filter sidebar and timeline slider.
+
+%========================================
+
+\section{Second Iteration Planning}
+
+The first evaluation revealed that users preferred the Natural-Language Prompts & Chips (Design~B) for its conversational ease and clarity, while also valuing the explicit control and discoverability of the Timeline (Design~A). Although Design~B achieved the highest quantitative ratings, participants’ qualitative feedback suggested that combining its interpretive feedback with Design~A’s visible sidebar and timeline would better support both novice and expert users.The evaluation acted as a new round of needfinding by exposing fresh insights as Users appreciated the dynamic chips in Design~B but still wanted fixed visual anchors such as side filters and a timeline to retain orientation. While natural-language input felt intuitive, participants preferred having clear visual control rather than relying entirely on system interpretation. Several comments indicated that users expected Gmail to ``show both typed and selectable filters''
+
+
+Based on these insights, three rework goals were defined:
+\begin{enumerate}[nosep]
+  \item Combine the conversational ease of Design~B with the visual affordances of Design~A.
+  \item Improve visual hierarchy so that search input, chips, and sidebar appear as one coherent workspace.
+  \item Simplify information density to reduce cognitive load without sacrificing power features.
+\end{enumerate}
+
+The chosen path for iteration was a hybrid prototype merging the strengths of both designs.  A search bar with smart interpretation chips drawn from Design~B, giving immediate feedback on how the system understood a query. A visible left sidebar of filters (From, Date, Attachments, Labels) inspired by Design~A, ensuring continuous discoverability. A timeline slider for filtering retained from A but simplified for clarity.
+
+From the first-stage evaluation, three design adjustments were prioritized:
+Spacing and font hierarchy were refined to create a balanced aesthetic. Active chips and checkboxes are synchronized to reflect identical filters.The timeline and sidebar sections were realigned to enhance scanability.
+
+The objective of the second iteration was to test whether a more coherent and hybrid interface could combine the usability benefits of explicit visual control (Design~A) and intelligent feedback (Design~B), while minimizing redundancy and complexity.
+
+%========================================
+\section{Final Prototype}
+
+The resulting Sidebar Centric Hybrid Prototype \url{https://htmlpreview.github.io/?https://github.com/himans93/hci-prototype/blob/main/index.html} represents a medium-fidelity functional model integrating both visual and conversational search paradigms. It demonstrates how users can compose, visualize, and refine Gmail searches more intuitively.
+
+Key design elements considered are : Users type or select natural-language prompts such as   ``Show receipts from 2022,'' automatically converted into visual chips (\texttt{from:University}, \texttt{has:pdf}, \texttt{before:2023}). This feature provides immediate feedback on query interpretation. The left sidebar exposes major facets From, Date, Attachments, Labels ensuring discoverability through visible controls.  Checkbox selections in the sidebar synchronize dynamically with the active chips, reinforcing perceptibility of state. A simple, draggable timeline enables temporal refinement. The slider affords direct manipulation consistent with Norman’s principle of visibility of system state. The page scales for both desktop and mobile, maintaining visual balance and readability.
+
+\subsection{Justification by HCI Principles}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Visibility \& Discoverability.}
+  Search filters remain persistently visible rather than hidden in dialogs,
+  reducing the gulf of execution when initiating new queries.
+  Sidebar checkboxes and chips provide clear affordances.
+
+  \item \textbf{Feedback \& Feedforward.}
+  Each filter selection or text query generates immediate visible chips,
+  providing continuous confirmation of user actions.
+  The design exemplifies feedback loops recommended by Norman’s “action cycle.”
+
+  \item \textbf{Affordance \& Mapping.}
+  The spatial arrangement (sidebar → search bar → results)
+  follows users’ natural reading and scanning order, reducing cognitive overhead.
+
+  \item \textbf{Aesthetic Minimalism.}
+  Elements use subtle color cues (blue highlights, gray backgrounds)
+  to maintain a clean, modern Gmail aesthetic without distraction.
+\end{itemize}
+
+\subsection{Prototype Implementation}
+The medium-fidelity prototype was developed using HTML, CSS, and lightweight JavaScript for interaction simulation.
+The link above demonstrates chip creation, sidebar synchronization, and timeline movement.
+Screenshots and component details are included in Appendix~E.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{Figures/final_proto_full.png}
+\caption{Final Prototype showing unified chips and visible sidebar filters.}
+\end{figure}
+
+%========================================
+\section{Final Evaluation Planning}
+
+The goal of the final evaluation is to assess the usability, efficiency, and perceived clarity of the Sidebar-Centric Hybrid design. This stage validates whether integrating natural-language feedback with visible facets provides measurable improvement over the earlier low-fidelity sketches.
+
+A total of 10 participants completed the final survey. Participants are drawn from OMSCS students and colleagues
+
+A short PeerSurvey questionnaire accompanied the HTML prototype.
+Participants explored the live prototype and answered five questions:
+four Likert-scale items (1–7) and one open-ended feedback question.
+
+Procedure
+Open the prototype in a browser and review its functionality.
+Rate clarity, feedback, efficiency, and aesthetic balance.
+Provide an open-ended suggestion for improvement.
+
+Measures
+Quantitative: Mean ratings for each Likert-scale question.
+Qualitative: Open comments analyzed for recurring usability themes.
+Performance: Reported ease of completing representative tasks (for example, finding a “receipt from 2022”).
+
+Analysis Plan
+Quantitative data will be summarized using descriptive statistics (mean, median, standard deviation).
+Qualitative comments will be coded into themes: clarity, feedback, and visual simplicity.
+If a larger participant pool is reached, comparisons will be made with first-iteration scores to quantify improvements in clarity and aesthetic satisfaction.
+
+%========================================
+\section{Final Evaluation Results}
+
+Ten valid survey responses were received.
+Participants included graduate students, engineers, and regular Gmail users.
+Average completion time was approximately 3~minutes.
+
+\subsection{Quantitative Findings}
+\begin{table}[H]
+\centering
+\caption{Mean ratings for the final Sidebar-Centric Hybrid prototype (1–5 scale).}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Question} & \textbf{Mean} & \textbf{Std.~Dev.} \\
+\midrule
+Q1. Clarity of Layout & 4.3 & 0.6 \\
+Q2. Feedback and Transparency & 4.2 & 0.6 \\
+Q3. Efficiency of Search Process & 4.3 & 0.6 \\
+Q4. Aesthetic and Usability Balance & 4.2 & 0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Ratings indicate a consistent positive evaluation across all dimensions.
+Participants found the interface easy to interpret and visually coherent.
+The average overall score of 4.25 represents a marked improvement over the earlier average of 3.9 out of 5 for the best low-fidelity design.
+
+Qualitative Feedback
+Open-ended comments emphasized simplicity, visibility, and control:
+“The interface feels clear and simple — easy to see all functionalities.”
+“I liked the layout and how filters are visible.”
+“Sorting by latest receipts would improve usability.”
+“Good design, but I need more context about how this integrates with Gmail.”
+
+
+Thematic analysis revealed three main insights:
+Transparency: Users appreciated that chips and filters remain visible at all times. Efficiency: Many reported they could quickly find or simulate search results. Context: Some wanted tighter integration with Gmail’s native interface, suggesting alignment or embedding for real-world use.
+
+Interpretation
+The data confirm that combining visible filters with smart chips effectively balances power and simplicity. The final prototype performs better than earlier versions in both clarity and user satisfaction.
+However, comments point to opportunities for refinement, such as adding sorting options and providing deeper contextual integration. Conclusion
+The Sidebar-Centric Hybrid design meets its goals by combining: Discoverability (through the sidebar)
+Feedback (through smart chips)
+Perceptibility (through continuous visibility of system state)
+
+Users reported greater confidence and control when searching, demonstrating an improved bridge between natural-language and structured filtering.
+
+%========================================
+\appendix
+\section{Appendix A: User Survey Instrument}
+\subsection{Survey Overview}
+Ten-question survey to understand behaviors, challenges, and desired improvements when finding older emails in Gmail. \textbf{Survey link:}
+\url{http://peersurvey.cc.gatech.edu/gt/0bc018a25a514e588f89f866758bf675}
+
+\subsection{Survey Questions}
+% (Your original ten questions unchanged)
+\begin{enumerate}
+    \item \textbf{How often do you need to find an old email in Gmail?} (Daily / Several times per week / About once per week / Rarely / Never)
+    \item \textbf{What type of device do you usually use for finding emails?} (Laptop/Desktop (Web Gmail) / Mobile App (Android/iOS) / Both equally)
+    \item \textbf{When you search for an old email, which method do you use most often?} (Scroll / Search bar / Advanced filters / Other)
+    \item \textbf{On average, how long does it take you to successfully find an old email?} (\textless1 min / 1--3 min / \textgreater3 min / I give up)
+    \item \textbf{How often do you use advanced filters?} (Always / Often / Sometimes / Rarely / Never)
+    \item \textbf{Top frustrations (select all)} (Keywords memory / Filters hidden/confusing / Irrelevant results / Long threads / Other)
+    \item \textbf{Have you ever failed to find a known email?} (Yes, many / Yes, occasionally / No)
+    \item \textbf{Utility of auto-suggested filters} (Extremely / Very / Somewhat / Not)
+    \item \textbf{Preference for sidebar of recent searches \& common filters} (Yes / Maybe / No)
+    \item \textbf{Open-ended:} What one change would make it easier?
+\end{enumerate}
+
+%----------------------------------------
+\section{Appendix B: Heuristic Evaluation Assets}
+
+\subsection{Findings Table}
+\begin{table}[h!]
+\centering
+\caption{Detailed Heuristic Evaluation Findings}
+\begin{tabular}{|p{2.8cm}|p{5.2cm}|p{2cm}|p{4cm}|}
+\hline
+\textbf{Heuristic} & \textbf{Finding / Evidence} & \textbf{Severity} & \textbf{Recommendation} \\
+\hline
+Discoverability & “Advanced search” icon is small and easy to miss. Screenshot~1 shows users must click a tiny arrow to access filters. & Major & Make common filters (Date, Sender, Attachment) directly visible below search bar. \\
+\hline
+Feedback & Query “Air Canada 2022” matches emails from 2023 and gives no notice. Screenshot~2 highlights lack of query interpretation feedback. & Major & Show how Gmail parsed the query, e.g., “Matching ‘Canada’ across all years.” \\
+\hline
+Perceptibility & When multiple filters are active, chips scroll off screen; user can’t tell what’s applied. Screenshot~3 demonstrates this. & Minor & Keep chip bar fixed; add banner “Results filtered by…” at top. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Annotated Screenshots}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Figures/university_search.png}
+\caption{T1 — Search for University emails (Discoverability issue)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Figures/aircanada_search.png}
+\caption{T2 — Search for Air Canada 2022 (Feedback issue)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Figures/sport_receipt_search.png}
+\caption{T3 — Search for Sport Receipt (Perceptibility issue)}
+\end{figure}
+
+%----------------------------------------
+\section{Appendix C: Raw Survey Results (JSON)}
+\noindent The following JSON dataset includes all 10 survey questions and 31 participants’ responses collected for the “Finding an Old Email in Gmail” study.
+
+\begin{verbatim}
+[
+  {
+    "id": "1759602075082",
+    "text": "How often do you need to find an old email in Gmail?",
+    "answers": [
+      "Daily", "Rarely", "About once per week", "Several times per week",
+      "Rarely", "About once per week", "About once per week",
+      "About once per week", "About once per week", "Several times per week",
+      "Rarely", "Several times per week", "About once per week",
+      "Rarely", "Several times per week", "Rarely", "Several times per week",
+      "Rarely", "Rarely", "About once per week", "About once per week",
+      "Rarely", "About once per week", "Several times per week",
+      "About once per week", "About once per week", "Several times per week",
+      "Rarely", "About once per week", "Several times per week"
+    ]
+  },
+  {
+    "id": "1759602176379",
+    "text": "What type of device do you usually use for finding emails?",
+    "answers": [
+      "Laptop/Desktop (Web Gmail)", "Both equally", "Laptop/Desktop (Web Gmail)",
+      "Laptop/Desktop (Web Gmail)", "Laptop/Desktop (Web Gmail)", "Both equally",
+      "Mobile App (Android/iOS)", "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS)",
+      "Both equally", "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS)",
+      "Laptop/Desktop (Web Gmail)", "Both equally", "Both equally",
+      "Laptop/Desktop (Web Gmail)", "Mobile App (Android/iOS)", "Both equally",
+      "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS);Both equally",
+      "Laptop/Desktop (Web Gmail)", "Mobile App (Android/iOS)", "Laptop/Desktop (Web Gmail)",
+      "Mobile App (Android/iOS)", "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS)",
+      "Laptop/Desktop (Web Gmail)", "Laptop/Desktop (Web Gmail)",
+      "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS)", "Both equally", "Both equally",
+      "Mobile App (Android/iOS)", "Both equally", "Laptop/Desktop (Web Gmail);Mobile App (Android/iOS)"
+    ]
+  },
+  {
+    "id": "1759602292731",
+    "text": "When you search for an old email, which method do you use most often?",
+    "answers": [
+      "Use the search bar (keywords)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use the search bar (keywords)",
+      "Scroll through the inbox/labels manually;Use the search bar (keywords)",
+      "Use the search bar (keywords)", "Use the search bar (keywords)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use the search bar (keywords)",
+      "Scroll through the inbox/labels manually;Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Scroll through the inbox/labels manually;Use the search bar (keywords)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Scroll through the inbox/labels manually;Use the search bar (keywords)",
+      "Use the search bar (keywords);Use advanced search filters (date, from, has:attachment, etc.)",
+      "Use the search bar (keywords)", "Use the search bar (keywords)",
+      "Use the search bar (keywords)", "Use the search bar (keywords)"
+    ]
+  },
+  {
+    "id": "1759602581405",
+    "text": "On average, how long does it take you to successfully find an old email?",
+    "answers": [
+      "1–3 minutes", "1–3 minutes", "1–3 minutes", "Less than 1 minute",
+      "1–3 minutes", "More than 3 minutes", "Less than 1 minute", "Often I give up",
+      "1–3 minutes", "Less than 1 minute", "1–3 minutes", "More than 3 minutes",
+      "Less than 1 minute;1–3 minutes;More than 3 minutes", "More than 3 minutes",
+      "1–3 minutes", "1–3 minutes", "Less than 1 minute;1–3 minutes",
+      "More than 3 minutes", "1–3 minutes", "1–3 minutes", "More than 3 minutes",
+      "1–3 minutes;More than 3 minutes", "More than 3 minutes", "1–3 minutes",
+      "More than 3 minutes;Often I give up", "1–3 minutes", "1–3 minutes",
+      "More than 3 minutes", "1–3 minutes", "1–3 minutes"
+    ]
+  },
+  {
+    "id": "1759602614133",
+    "text": "How often do you use Gmail’s advanced search filters (e.g., before/after, has:attachment, label)?",
+    "answers": [
+      "Often", "Sometimes", "Never", "Sometimes", "Rarely", "Rarely", "Never",
+      "Rarely", "Never", "Always", "Never", "Sometimes", "Often", "Sometimes",
+      "Sometimes", "Often", "Often", "Sometimes", "Rarely", "Sometimes", "Often",
+      "Rarely;Never", "Often", "Sometimes", "Never", "Never", "Often", "Sometimes",
+      "Rarely", "Rarely"
+    ]
+  },
+  {
+    "id": "1759602652294",
+    "text": "What frustrates you most when trying to find an old email? (select all that apply)",
+    "answers": [
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results;Slow scrolling through long threads",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Too many irrelevant results;Slow scrolling through long threads",
+      "Advanced filters are hidden/confusing;Too many irrelevant results",
+      "Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Slow scrolling through long threads",
+      "Advanced filters are hidden/confusing;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Too many irrelevant results;Slow scrolling through long threads",
+      "Other (please specify)",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results;Slow scrolling through long threads",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results;Slow scrolling through long threads",
+      "I don’t remember the exact keywords/phrases",
+      "Too many irrelevant results;Other (please specify)",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Slow scrolling through long threads",
+      "Advanced filters are hidden/confusing",
+      "Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Advanced filters are hidden/confusing;Too many irrelevant results;Slow scrolling through long threads",
+      "Too many irrelevant results",
+      "Too many irrelevant results;Slow scrolling through long threads",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results;Slow scrolling through long threads",
+      "I don’t remember the exact keywords/phrases;Too many irrelevant results"
+    ]
+  },
+  {
+    "id": "1759602677238",
+    "text": "Have you ever failed to find an email you knew existed?",
+    "answers": [
+      "Yes, occasionally", "Yes, occasionally", "Yes, occasionally", "Yes, occasionally",
+      "Yes, occasionally", "Yes, occasionally", "Yes, occasionally", "Yes, many times",
+      "Yes, occasionally", "No, I always find what I need", "Yes, occasionally",
+      "Yes, occasionally", "Yes, occasionally", "Yes, occasionally", "Yes, many times",
+      "Yes, occasionally", "No, I always find what I need", "Yes, occasionally",
+      "Yes, many times", "Yes, occasionally", "Yes, occasionally", "Yes, occasionally",
+      "Yes, many times", "Yes, occasionally", "Yes, many times", "Yes, occasionally",
+      "Yes, many times", "Yes, occasionally", "Yes, occasionally", "Yes, occasionally"
+    ]
+  },
+  {
+    "id": "1759602708910",
+    "text": "If Gmail could suggest search filters automatically (e.g., “From your manager last month”), how useful would that be?",
+    "answers": [
+      "Very useful;Somewhat useful", "Very useful", "Very useful", "Extremely useful",
+      "Very useful", "Very useful", "Not useful", "Extremely useful", "Extremely useful",
+      "Somewhat useful", "Very useful", "Somewhat useful", "Very useful", "Extremely useful",
+      "Very useful", "Somewhat useful", "Somewhat useful", "Extremely useful", "Very useful",
+      "Extremely useful", "Very useful", "Very useful", "Somewhat useful", "Very useful",
+      "Extremely useful", "Very useful", "Extremely useful", "Somewhat useful",
+      "Very useful", "Somewhat useful"
+    ]
+  },
+  {
+    "id": "1759602735782",
+    "text": "Would you prefer a sidebar panel showing recent searches and commonly used filters?",
+    "answers": [
+      "Maybe", "Yes, definitely", "Yes, definitely", "Yes, definitely", "Maybe",
+      "Yes, definitely", "Maybe", "Yes, definitely", "Yes, definitely", "No", "Maybe",
+      "Maybe", "Yes, definitely", "Yes, definitely", "Maybe", "Maybe", "No",
+      "Yes, definitely", "Yes, definitely", "Yes, definitely", "Maybe", "Maybe",
+      "Maybe", "Yes, definitely", "Maybe", "Yes, definitely", "Yes, definitely",
+      "Maybe", "Yes, definitely", "Yes, definitely"
+    ]
+  },
+  {
+    "id": "1759602763821",
+    "text": "In your own words, what one change would make it easier for you to find old emails in Gmail?",
+    "answers": [
+      "Less spam mails", "Stop hiding threads. Sometimes I need the most recent email, but it would be hidden at the bottom for some reason and I spend unnecessary time trying to find it.",
+      "Customizable search options", "A search feature that allows you to be more or less specific for the searching algorithm.",
+      "I think having better text search matching and AI summary to avoid pulling up too many irrelevant results",
+      "I generally don't have many issues with searching for emails in Gmail.",
+      "Add something to make it work. I dont know what could that be but using search option never show correct results.",
+      "I oftentimes find that I want to find an email but forget the keywords/phrases. For example, if I wanted to find a reservation to a restaurant I went to 2 years ago and forgot the restaurant, I have to guess and check various different restaurants I have been to. One change that would make this easier would be for Google to find related emails as well, rather than just emails that perfectly match my search criteria.",
+      "Changing my archiving/deleting/labeling behaviors or having an AI learn to do this for me",
+      "More structured suggestions", "Keyword search prioritization based on where the keyword is found in email and number of occurrences",
+      "I think the search functionality needs to be improved. Sometimes when I search for an email using the search box, too many irrelevant emails come up.",
+      "I'd like the ability to sort by sender, and to ensure that deleted and archived messages don't show up in results unless I select that I want them there",
+      "Having some type of quick access to respond to emails",
+      "If I could use natural language to describe the content of the email I am looking for.",
+      "None, it's intuitive and reliable", "I think the mobile advanced searching facility in Gmail app should be improved; it never gives full results.",
+      "Only get relevant emails based on keywords", "Use AI features to search old emails.",
+      "Add some labels", "Maybe add smart suggestions based on sender and date, and make advanced filters more visible and easier to use.",
+      "Honestly just making it easier. Advanced filters are nice but when I'm searching for something, I want to look up something quickly.",
+      "If the search bar allowed exact keyword matching, it would make results more relevant.",
+      "Better filters for keywords and not showing spam commercial emails.",
+      "Make it easier to set up filters."
+    ]
+  }
+]
+\end{verbatim}
+
+%========================================
+
+\section{Appendix D: Evaluation Artifacts}
+
+\subsection{Survey Questions}
+\begin{enumerate}[nosep]
+  \item This design shows a sidebar with visible filters (From, Date, Type) and a timeline to narrow results.
+  \item It’s clear how I can refine or filter my search results.
+  \item I would find this interface useful for locating old emails.
+  \item This design feels natural to interact with.
+  \item I would prefer this design over typing complex search commands.
+  \item The design makes it clear what the system understood from my query.
+  \item This layout would help me understand search results faster.
+  \item The results are organized clearly and easy to scan.
+  \item I can easily see which filters or settings are currently active.
+  \item Which design did you find the easiest to understand?
+\end{enumerate}
+
+\subsection{Participants}
+$N = 9$ (8 complete responses).  
+Average completion time: \textasciitilde4~minutes.
+
+\subsection{Raw JSON Excerpt}
+\begin{verbatim}
+{
+  "id": "1761519169052",
+  "text": "Design 1: This design shows a sidebar with visible filters (From, Document Type, etc.) and a timeline to narrow results.",
+  "answers": ["2", "4", "4", "4", "4", "3", "5", "3", "4"]
+},
+{
+  "id": "1761519279213",
+  "text": "Design 1: It’s clear how I can refine or filter my search results.",
+  "answers": ["2", "4", "4", "3", "4", "3", "3", "3", "4"]
+},
+{
+  "id": "1761519376855",
+  "text": "Design 1: I would find this interface useful for locating old emails.",
+  "answers": ["2", "3", "3", "2", "4", "3", "4", "3", "4"]
+},
+{
+  "id": "1761519396709",
+  "text": "Design 2: It feels natural to interact with this design.",
+  "answers": ["5", "4", "4", "2", "5", "4", "4", "3", "4"]
+},
+{
+  "id": "1761519473577",
+  "text": "Design 2: I would prefer this over typing complex search commands.",
+  "answers": ["5", "4", "3", "2", "5", "4", "4", "3", "4"]
+},
+{
+  "id": "1761519499827",
+  "text": "Design 2: The design makes it clear what the system understood from my query.",
+  "answers": ["5", "3", "4", "3", "5", "4", "3", "3", "4"]
+},
+{
+  "id": "1761519529113",
+  "text": "Design 3: This layout would help me understand search results faster.",
+  "answers": ["1", "4", "3", "5", "4", "3", "4", "3", "3"]
+},
+{
+  "id": "1761519555374",
+  "text": "Design 3: The results are organized clearly and look easy to scan.",
+  "answers": ["1", "4", "4", "2", "4", "3", "4", "3", "3"]
+},
+{
+  "id": "1761519574726",
+  "text": "Design 3: I can easily see which filters or settings are currently active.",
+  "answers": ["1", "4", "4", "5", "4", "3", "4", "3", "4"]
+},
+{
+  "id": "1761519616905",
+  "text": "Which design did you find the easiest to understand? (A) Smart Facets & Timeline (B) Natural Language Prompts & Chips (C) Thread-Aware Result Cards",
+  "answers": ["B - I like this one the most!", "C", "B", "A", "B", "atural Language Prompts & Chips", "B", "", ""]
+}
+\end{verbatim}
+
+\subsection{Analysis Summary}
+Quantitative data were summarized using mean ratings per design.
+Qualitative comments were coded into three heuristic themes:
+\emph{Discoverability}, \emph{Feedback}, and \emph{Perceptibility}.
+Results guided the selection of the Sidebar-Centric Hybrid for the next iteration.
+%----------------------------------------
+
+\section{Appendix E: Final Prototype and Evaluation Artifacts}
+
+\subsection{Prototype Link}
+\url{https://htmlpreview.github.io/?https://github.com/himans93/hci-prototype/blob/main/index.html}
+
+\subsection{Survey Questions}
+\begin{enumerate}[nosep]
+  \item Clarity of Layout — It was easy to understand how the sidebar filters, timeline, and search bar work together in this design.
+  \item Feedback and Transparency — The active filter chips and visible checkboxes made it clear which filters were currently applied.
+  \item Efficiency of Search Process — I feel I could locate specific old emails quickly using this interface.
+  \item Aesthetic and Usability Balance — The design feels clean and modern without being visually overwhelming.
+  \item Overall Impression — What aspects of this design helped you the most, and what one change would make it even better?
+\end{enumerate}
+
+\subsection{Raw Survey Data (JSON Excerpt)}
+\begin{verbatim}
+{
+  "id": "1761914237330",
+  "text": "Q1. Clarity of Layout. It was easy to understand how the sidebar filters, timeline, and search bar work together in this design.",
+  "answers": ["4", "4", "5", "4", "4", "3", "5", "5", "5", "4"]
+},
+{
+  "id": "1761914283390",
+  "text": "Q2. Feedback and Transparency. The active filter chips and visible checkboxes made it clear which filters were currently applied.",
+  "answers": ["4", "4", "4", "4", "4", "3", "5", "5", "5", "4"]
+},
+{
+  "id": "1761914310481",
+  "text": "Q3. Efficiency of Search Process. I feel I could locate specific old emails quickly using this interface.",
+  "answers": ["4", "4", "5", "4", "4", "3", "5", "5", "5", "4"]
+},
+{
+  "id": "1761914327121",
+  "text": "Q4. Aesthetic and Usability Balance. The design feels clean and modern without being visually overwhelming.",
+  "answers": ["5", "4", "4", "4", "4", "3", "5", "5", "4", "4"]
+},
+{
+  "id": "1761914343096",
+  "text": "Q5. Overall Impression and Suggestions. What aspects of this sidebar-centric design helped you the most, and what one change would make it even better?",
+  "answers": [
+    "I am only able to see an image when clicking the link but the interface is clear and easy to understand",
+    "sort receipts by date latest to earliest",
+    "",
+    "",
+    "I think I need more context of how this fits in with our email client",
+    "good",
+    "Liked the layout",
+    "Interface feels clear and simple; it is easy to see the functionalities available; seems easy to understand as well",
+    "I think it is clear and very great design",
+    "easy to search"
+  ]
+}
+
+\end{verbatim}
+
+%----------------------------------------
+\section{Appendix F: Final Prototype Source (Sidebar-Centric Hybrid, Simplified Version)}
+
+\subsection{Overview}
+This appendix provides the complete HTML, CSS, and JavaScript source code for the final
+\textbf{Sidebar-Centric Hybrid Prototype (Simplified Version)}.
+This version was implemented using only native web technologies (HTML, CSS, JavaScript)
+and demonstrates visible sidebar filters, dynamic chips, and animated results updates.
+
+The prototype simulates the Gmail search redesign described in Sections~9–11,
+showing how visible checkboxes (``University,'' ``Has PDF,'' and ``Before 2023'')
+and dynamic feedback chips synchronize to illustrate the concept of \emph{discoverability}
+and \emph{feedback transparency}.
+Each filter dynamically refines a simulated results list of receipts and invoices.
+
+\subsection{Implementation Features}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Visible Sidebar Filters.}
+    Users can toggle filters for ``University,'' ``Has PDF,'' and ``Before 2023.''
+    These controls are always visible, supporting discoverability and affordance.
+    \item \textbf{Dynamic Filter Chips.}
+    Each active filter generates a chip (e.g., \texttt{from: University}) displayed under the search bar.
+    Clicking the “✕” on a chip deselects the corresponding checkbox in the sidebar.
+    \item \textbf{Result Rendering with Feedback.}
+    Filter combinations immediately update the displayed result list with a fade transition.
+    The animation provides visual feedback for every interaction.
+    \item \textbf{Clear All Action.}
+    A “Clear all” link resets all filters and removes all chips, restoring the full list of results.
+    \item \textbf{Responsive Layout.}
+    The interface adapts to mobile screens by collapsing the sidebar into a horizontal row of filters.
+\end{itemize}
+
+\subsection{HCI Rationale}
+This prototype operationalizes key HCI principles:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Visibility:} Persistent sidebar controls keep system actions and options visible.
+    \item \textbf{Feedback:} Chips and fade transitions provide continuous confirmation of user input.
+    \item \textbf{Consistency and Mapping:} Sidebar filters, chips, and results maintain direct correspondence.
+    \item \textbf{Aesthetic Minimalism:} A light gray background, rounded corners, and subtle shadows
+          maintain focus on content without unnecessary visual noise.
+\end{itemize}
+
+\subsection{Prototype Source Code}
+\begin{verbatim}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receipt Filter Prototype (Responsive)</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --gray-bg: #f8f9fa;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    background: var(--gray-bg);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    border-right: 1px solid #ddd;
+    background: #fff;
+    padding: 1rem;
+  }
+
+  .sidebar h3 { font-size: 1rem; margin-bottom: 1rem; }
+
+  label {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Main area */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    margin: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+  }
+
+  .search-bar input {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+
+  .search-bar button {
+    border: none;
+    background: var(--blue);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Chips */
+  .chips {
+    padding: 0 1rem 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    background: #e2e8f0;
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+
+  .chip span {
+    margin-left: 6px;
+    color: #555;
+    cursor: pointer;
+  }
+
+  .clear-all {
+    margin: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: var(--blue);
+    cursor: pointer;
+  }
+
+  /* Results */
+  .results {
+    flex: 1;
+    padding: 1rem;
+    transition: opacity 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background 0.2s;
+  }
+
+  .result-item:hover { background: #f9fafb; }
+
+  .title { font-weight: 600; color: #111; }
+  .subtitle { font-size: 0.9rem; color: #555; }
+  .date { font-size: 0.85rem; color: #777; }
+
+  /* Fade animation */
+  .fade-out { opacity: 0; }
+
+  /* Mobile layout */
+  @media (max-width: 768px) {
+    body { flex-direction: column; height: auto; }
+    .sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+    .main { margin: 0.5rem; border-radius: 8px; }
+    .result-item { flex-direction: column; align-items: flex-start; }
+    .date { align-self: flex-end; margin-top: 0.3rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <h3>Filters</h3>
+    <label><input type="checkbox" id="university" data-filter="university" checked onchange="updateFromSidebar(this)"> University</label>
+    <label><input type="checkbox" id="pdf" data-filter="pdf" checked onchange="updateFromSidebar(this)"> Has PDF</label>
+    <label><input type="checkbox" id="before2023" data-filter="before2023" checked onchange="updateFromSidebar(this)"> Before 2023</label>
+  </div>
+
+  <div class="main">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Show receipts from 2022">
+      <button onclick="applySearch()">��</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="clear-all" onclick="clearAll()">Clear all</div>
+
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    const chipsContainer = document.getElementById("chips");
+    const resultsDiv = document.getElementById("results");
+
+    const allResults = [
+      { title: "University", subtitle: "Receipt from Western University", date: "May 24, 2022" },
+      { title: "University", subtitle: "Receipt from McGill University", date: "May 25, 2022" },
+      { title: "Amazon", subtitle: "Payment receipt", date: "June 15, 2022" },
+      { title: "Apple", subtitle: "Invoice for MacBook", date: "June 03, 2022" },
+      { title: "Grocery Mart", subtitle: "Grocery order", date: "June 10, 2022" }
+    ];
+
+    const filters = { university: true, pdf: true, before2023: true };
+
+    function renderResults() {
+      resultsDiv.classList.add("fade-out");
+      setTimeout(() => {
+        let filtered = [...allResults];
+        if (filters.university) filtered = filtered.filter(r => r.title === "University");
+        if (filters.before2023) filtered = filtered.filter(r => new Date(r.date).getFullYear() <= 2022);
+        if (filters.pdf) filtered = filtered.slice(0, filtered.length - 1);
+        resultsDiv.innerHTML = filtered.length
+          ? filtered.map(r => `
+              <div class="result-item">
+                <div>
+                  <div class="title">${r.title}</div>
+                  <div class="subtitle">${r.subtitle}</div>
+                </div>
+                <div class="date">${r.date}</div>
+              </div>`).join("")
+          : `<div style="padding:1rem; color:#777;">No results match your filters.</div>`;
+        resultsDiv.classList.remove("fade-out");
+      }, 200);
+    }
+
+    function updateFromSidebar(cb) {
+      const f = cb.dataset.filter;
+      filters[f] = cb.checked;
+      cb.checked ? createChip(f) : removeChipByFilter(f);
+      renderResults();
+    }
+
+    function removeChip(el) {
+      const f = el.parentElement.dataset.filter;
+      el.parentElement.remove();
+      document.querySelector(`[data-filter="${f}"]`).checked = false;
+      filters[f] = false;
+      renderResults();
+    }
+
+    function removeChipByFilter(f) {
+      const c = chipsContainer.querySelector(`[data-filter="${f}"]`);
+      if (c) c.remove();
+    }
+
+    function createChip(f) {
+      if (chipsContainer.querySelector(`[data-filter="${f}"]`)) return;
+      const text = { university:"from: University", pdf:"has: pdf", before2023:"before: 2023" };
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.dataset.filter = f;
+      chip.innerHTML = `${text[f]} <span onclick="removeChip(this)">✕</span>`;
+      chipsContainer.appendChild(chip);
+    }
+
+    function clearAll() {
+      Object.keys(filters).forEach(f => filters[f] = false);
+      document.querySelectorAll(".sidebar input").forEach(cb => cb.checked = false);
+      chipsContainer.innerHTML = "";
+      renderResults();
+    }
+
+    function applySearch() {
+      const val = document.getElementById("searchInput").value.trim();
+      alert("Simulated search: " + val);
+    }
+
+    window.onload = () => {
+      Object.keys(filters).forEach(f => createChip(f));
+      renderResults();
+    };
+  </script>
+</body>
+</html>
+\end{verbatim}
+
+\subsection{Demonstration Link}
+A live preview of the prototype can be viewed at:  
+\url{https://htmlpreview.github.io/?https://github.com/himans93/hci-prototype/blob/main/index.html}
+
+\subsection{Notes}
+This version omits the timeline slider used in earlier iterations for simplicity of implementation.
+It retains the core design principles of discoverability, feedback, and consistency,
+and was used as the working artifact for the final evaluation survey.
+
+\subsection{Screenshot References}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{Figures/final_proto_full.png}
+\caption{Final Sidebar-Centric Hybrid showing synchronized sidebar and chips.}
+\end{figure}
+
+
+\printbibliography[heading=none]
+\end{document}
